@@ -3,7 +3,7 @@
         <!-- Background Decor -->
         <div class="fixed inset-0 z-0 pointer-events-none">
             <div
-                class="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse">
+                class="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[120px] mix-blend-screen">
             </div>
             <div
                 class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[100px] mix-blend-screen">
