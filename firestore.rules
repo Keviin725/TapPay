@@ -1,0 +1,129 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/operators/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/operators/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOperator() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/operators/$(request.auth.uid)) &&
+             (get(/databases/$(database)/documents/operators/$(request.auth.uid)).data.role == 'operator' ||
+              get(/databases/$(database)/documents/operators/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    function isActive() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/operators/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/operators/$(request.auth.uid)).data.active == true;
+    }
+
+    // ======== OPERATORS COLLECTION ========
+    match /operators/{uid} {
+      // Usuário pode ler seu próprio documento
+      allow read: if isAuthenticated() && request.auth.uid == uid;
+      
+      // Admin pode ler todos os operadores
+      allow read: if isAdmin();
+      
+      // Apenas admin pode criar operadores
+      allow create: if isAdmin() && 
+                       request.resource.data.role in ['operator', 'admin'] &&
+                       request.resource.data.active == true;
+      
+      // Admin pode atualizar operadores
+      allow update: if isAdmin() && 
+                       (request.resource.data.role == resource.data.role || 
+                        request.resource.data.role in ['operator', 'admin']);
+      
+      // Admin pode deletar operadores (soft delete)
+      allow delete: if isAdmin();
+    }
+
+    // ======== CARDS COLLECTION ========
+    match /cards/{cardCode} {
+      // Todos os usuários autenticados podem ler cartões
+      allow read: if isAuthenticated();
+      
+      // Apenas admin pode criar cartões
+      allow create: if isAdmin() && 
+                       request.resource.data.code != null &&
+                       request.resource.data.balance >= 0;
+      
+      // Operadores podem atualizar saldo (debit)
+      allow update: if isOperator() && isActive() &&
+                       (request.resource.data.balance <= resource.data.balance ||
+                        request.resource.data.active == false);
+      
+      // Admin pode atualizar qualquer coisa
+      allow update: if isAdmin();
+      
+      // Apenas admin pode deletar
+      allow delete: if isAdmin();
+    }
+
+    // ======== TRANSACTIONS COLLECTION ========
+    match /transactions/{transactionId} {
+      // Todos os usuários autenticados podem ler transações
+      allow read: if isAuthenticated();
+      
+      // Operadores podem criar transações (débito)
+      allow create: if isOperator() && isActive() &&
+                       request.resource.data.cardCode != null &&
+                       request.resource.data.amount > 0 &&
+                       request.resource.data.operator != null &&
+                       request.resource.data.zone != null;
+      
+      // Transações são imutáveis após criação
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ======== SYSTEMLOGS COLLECTION ========
+    match /systemLogs/{logId} {
+      // Admin pode ler todos os logs
+      allow read: if isAdmin();
+      
+      // Operadores podem ler logs
+      allow read: if isOperator();
+      
+      // Operadores podem criar logs
+      allow create: if isOperator() && isActive() &&
+                       request.resource.data.text != null;
+      
+      // Logs são imutáveis
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ======== EVENTS COLLECTION ========
+    match /events/{eventId} {
+      // Todos os usuários autenticados podem ler eventos
+      allow read: if isAuthenticated();
+      
+      // Apenas admin pode criar eventos
+      allow create: if isAdmin() &&
+                       request.resource.data.name != null &&
+                       request.resource.data.zones is list &&
+                       request.resource.data.zones.size() > 0;
+      
+      // Apenas admin pode atualizar eventos
+      allow update: if isAdmin();
+      
+      // Apenas admin pode deletar eventos
+      allow delete: if isAdmin();
+    }
+
+    // ======== DEFAULT: DENY ALL ========
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
