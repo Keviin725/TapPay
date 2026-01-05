@@ -6,12 +6,13 @@ const routes = [
     path: "/",
     name: "Home",
     component: () => import("../pages/Home.vue"),
-    meta: { public: true },
+    meta: { public: true, hideHeader: true },
   },
   {
     path: "/login",
     name: "Login",
     component: () => import("../views/Login.vue"),
+    meta: { hideHeader: true },
   },
   {
     path: "/operator",

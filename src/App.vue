@@ -6,8 +6,11 @@ import { useOffline } from './composables/useOffline'
 import { useAuth } from './composables/useAuth'
 import { NoSymbolIcon } from '@heroicons/vue/24/outline'
 
+const route = useRoute()
 const { isOnline, pendingSync } = useOffline()
 const { authReady } = useAuth()
+
+const showHeader = computed(() => !route.meta.hideHeader)
 </script>
 
 <template>
@@ -21,7 +24,7 @@ const { authReady } = useAuth()
     </div>
 
     <template v-else>
-      <Header />
+      <Header v-if="showHeader" />
 
       <!-- Offline Indicator (Floating) -->
       <transition name="fade">

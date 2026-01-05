@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen w-full flex bg-zinc-950 text-zinc-50 font-sans overflow-hidden">
+  <div class="h-screen w-full flex bg-zinc-950 text-zinc-50 font-sans overflow-hidden">
     <!-- Left Side - Visual & Branding (Hidden on mobile) -->
     <div class="hidden lg:flex lg:w-1/2 relative bg-zinc-900 items-center justify-center overflow-hidden">
       <!-- Animated Background -->
@@ -27,33 +27,21 @@
           A solução completa para <strong class="text-indigo-400 font-semibold">gestão de consumo</strong> em grandes eventos.
         </p>
         
-        <!-- Stats/Features Pills -->
-        <div class="mt-12 flex flex-wrap justify-center gap-3">
-            <div class="px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm text-xs font-medium text-zinc-300 flex items-center gap-2">
-                <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                Tempo Real
-            </div>
-            <div class="px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm text-xs font-medium text-zinc-300">
-                Controle Total
-            </div>
-            <div class="px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm text-xs font-medium text-zinc-300">
-                Alta Performance
-            </div>
-        </div>
+        
       </div>
     </div>
 
     <!-- Right Side - Login Form -->
-    <div class="w-full lg:w-1/2 flex items-center justify-center p-6 relative">
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-4 lg:p-6 relative overflow-y-auto">
         <!-- Mobile Background Elements -->
         <div class="absolute inset-0 lg:hidden z-0 pointer-events-none">
             <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl"></div>
             <div class="absolute bottom-0 left-0 w-64 h-64 bg-violet-600/10 rounded-full blur-3xl"></div>
         </div>
 
-        <div class="w-full max-w-md relative z-10">
+        <div class="w-full max-w-md relative z-10 my-auto">
             <!-- Back Button (Top) -->
-            <div class="mb-8">
+            <div class="mb-4">
                 <router-link to="/" class="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors font-medium">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-width="2" />
@@ -63,7 +51,7 @@
             </div>
 
             <!-- Mobile Logo (Visible only on small screens) -->
-            <div class="lg:hidden flex flex-col items-center mb-10">
+            <div class="lg:hidden flex flex-col items-center mb-6">
                 <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-0.5 shadow-lg mb-4">
                     <div class="w-full h-full bg-zinc-950 rounded-[14px] flex items-center justify-center">
                         <img :src="logo" alt="TapPay" class="w-10 h-10 object-contain filter brightness-0 invert" />
@@ -72,12 +60,12 @@
                 <h2 class="text-2xl font-bold text-white">TapPay</h2>
             </div>
 
-            <div class="mb-10">
-                <h2 class="text-3xl font-bold text-white tracking-tight">Bem-vindo de volta</h2>
-                <p class="text-zinc-500 mt-2">Acesse o painel para gerenciar o evento.</p>
+            <div class="mb-6">
+                <h2 class="text-2xl lg:text-3xl font-bold text-white tracking-tight">Bem-vindo de volta</h2>
+                <p class="text-zinc-500 mt-1 text-sm">Acesse o painel para gerenciar o evento.</p>
             </div>
 
-            <form @submit.prevent="handleLogin" class="space-y-6">
+            <form @submit.prevent="handleLogin" class="space-y-4">
                 <!-- Email Field -->
                 <div class="space-y-2">
                     <label for="email" class="block text-xs font-bold text-zinc-400 uppercase tracking-wider">
@@ -155,7 +143,7 @@
             </form>
 
             <!-- Credentials Help Box -->
-            <div class="mt-10 pt-8 border-t border-zinc-800/50">
+            <div class="mt-6 pt-6 border-t border-zinc-800/50">
                 <h4 class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-4">Acesso Rápido (Demo)</h4>
                 <div class="grid grid-cols-2 gap-3">
                     <button @click="fillCredentials('admin')" class="text-left p-3 rounded-xl bg-zinc-900/50 border border-zinc-800 hover:border-indigo-500/30 hover:bg-zinc-900 transition-all group">
