@@ -1,6 +1,6 @@
 # TapPay - Sistema de Gestão de Cartões de Consumo para Eventos
 
-Sistema moderno para gerenciar cartões de crédito virtuais em eventos, permitindo transações em diferentes zonas com controle administrativo total.
+Sistema moderno para gerir cartões de consumos em eventos, permitindo transações em diferentes zonas com controle administrativo total.
 
 ## 🎯 Visão Geral
 
